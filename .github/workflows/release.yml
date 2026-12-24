@@ -18,8 +18,6 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
-      # Staged publishing requires npm >= 11.15.0
-      - run: npm install -g npm@11
       # Authenticates via npm Trusted Publishing (OIDC), so no npm token is needed.
-      # The version goes live only after a maintainer approves it with 2FA on npmjs.com.
-      - run: npm stage publish --access public
+      # Requires npm >= 11.5.1, which ships with Node 24.
+      - run: npm publish --access public
