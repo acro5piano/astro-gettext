@@ -1,9 +1,9 @@
-import test from 'ava'
+import { test } from 'vitest'
 import dedent from 'dedent'
 
 import { renderPo } from './renderPo.js'
 
-test('test', async (t) => {
+test('test', async ({ expect }) => {
   const res = renderPo([
     {
       comments: [
@@ -34,6 +34,5 @@ test('test', async (t) => {
     msgid "Lorem Ipsum is simply dummy text of the printing and typesetting industry."
     msgstr ""
   `
-  t.deepEqual(res, expected)
-  t.log(res)
+  expect(res).toEqual(expected)
 })

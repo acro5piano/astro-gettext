@@ -1,42 +1,65 @@
 {
   "name": "astro-gettext",
   "version": "0.0.5",
+  "description": "An Astro i18n library in GNU gettext style",
+  "keywords": [
+    "astro",
+    "i18n",
+    "gettext",
+    "po",
+    "ttag"
+  ],
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "types": "./dist/index.d.ts",
-  "exports": "./dist/index.js",
-  "repository": "git@github.com:acro5piano/fast-ttag",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/acro5piano/astro-gettext.git"
+  },
   "author": "Kay Gosho <ketsume0211@gmail.com>",
   "license": "MIT",
   "bin": {
     "astro-gettext": "./bin/astro-gettext.mjs"
   },
   "files": [
-    "dist/**/*.js",
-    "dist/**/*.map",
-    "dist/**/*.d.ts",
-    "package.json",
-    "LICENSE",
-    "README.md"
+    "bin",
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/__fixtures__"
   ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "test": "ava",
-    "build": "tsc",
-    "astro-gettext": "./bin/astro-gettext.mjs"
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepack": "pnpm build",
+    "astro-gettext": "./bin/astro-gettext.mjs",
+    "format": "prettier --write .",
+    "lint": "prettier --check ."
   },
   "dependencies": {
-    "@astrojs/compiler": "^2.1.0",
-    "@commander-js/extra-typings": "^11.0.0",
-    "commander": "^11.0.0",
-    "gettext-parser": "^7.0.1",
-    "globby": "^13.2.2",
-    "source-map-support": "^0.5.21"
+    "@astrojs/compiler": "^4.0.0",
+    "@commander-js/extra-typings": "^15.1.0",
+    "commander": "^15.1.0",
+    "gettext-parser": "^10.0.4"
   },
   "devDependencies": {
-    "@types/node": "^20.6.0",
-    "@types/react": "^18.2.21",
-    "ava": "^5.3.1",
-    "dedent": "^1.5.1",
-    "tsx": "^3.12.8",
-    "typescript": "^5.2.2"
-  }
+    "@types/gettext-parser": "^9.0.0",
+    "@types/node": "^22.20.8",
+    "dedent": "^1.7.2",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@10.28.0"
 }

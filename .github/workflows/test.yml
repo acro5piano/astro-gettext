@@ -1,21 +1,23 @@
 name: test
 on:
-  push: {}
+  push:
+    branches: [main]
+  pull_request:
 jobs:
   test:
     timeout-minutes: 10
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22, 24]
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 16.x
-      - uses: actions/cache@master
-        with:
-          key: v1-${{ runner.os }}-${{ hashFiles('**/yarn.lock') }}
-          path: |
-            node_modules
-      - run: yarn install
-      - run: yarn tsc
-      - run: yarn test
-
+          node-version: ${{ matrix.node-version }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build

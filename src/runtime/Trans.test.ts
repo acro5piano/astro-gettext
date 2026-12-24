@@ -1,13 +1,13 @@
-import test from 'ava'
+import { expect, test } from 'vitest'
 
-import ja from '../__fixtures__/ja.json'
+import ja from '../__fixtures__/ja.json' with { type: 'json' }
 import { Trans } from './Trans.js'
 
-test('Trans', async ({ is }) => {
+test('Trans', () => {
   const trans = new Trans<'en' | 'ja'>()
   trans.addLocale('ja', ja)
   const t = trans.get('ja')
 
-  is(t`Hello World`, 'こんにちは')
-  is(t`Awesome Astro`, 'Awesome Astro')
+  expect(t`Hello World`).toBe('こんにちは')
+  expect(t`Awesome Astro`).toBe('Awesome Astro')
 })

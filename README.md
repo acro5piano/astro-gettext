@@ -14,15 +14,13 @@ astro-gettext is still experimental, but covers most of use-cases for simple sta
 
 ## Install
 
-```
-npm install --save astro-gettext
+```sh
+pnpm add astro-gettext
+# or
+npm install astro-gettext
 ```
 
-Or if you use Yarn:
-
-```
-yarn add astro-gettext
-```
+Requires Node.js 22.12 or later.
 
 ## Implementation
 
@@ -45,7 +43,7 @@ export const trans = new Trans<'en' | 'ja'>()
 import { trans } from '../locale'
 
 // Depending on your environment, implement a logic to retrieve the current locale.
-const locale = Astro.url.startsWith('/ja') ? 'ja' : 'en'
+const locale = Astro.url.pathname.startsWith('/ja') ? 'ja' : 'en'
 const t = trans.get(locale)
 ---
 <div>
@@ -56,7 +54,7 @@ const t = trans.get(locale)
 **3. Setup localization**
 
 ```sh
-npm run astro-gettext extract --po ja.po
+npx astro-gettext extract --po ja.po
 ```
 
 This will create a new `ja.po` file with all appropriate translation templates for the Japanese language:
@@ -82,7 +80,7 @@ msgstr "こんにちは！"
 Convert the `.po` into JSON file so that Astro can load them in runtime:
 
 ```sh
-npm run astro-gettext po2json --po locales/ja.po --output src/ja.json --pretty
+npx astro-gettext po2json --po locales/ja.po --output src/ja.json --pretty
 ```
 
 It will produce a json file like this:
@@ -113,6 +111,15 @@ trans.addLocale('ja', ja) // <--- This
 ```
 
 Well Done! Then you will see your Astro app is translated, in a manner of gettext.
+
+# Development
+
+```sh
+pnpm install
+pnpm typecheck
+pnpm test
+pnpm build
+```
 
 # TODO
 

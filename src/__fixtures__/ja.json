@@ -7,9 +7,7 @@
         "comments": {
           "translator": "src/extractor/__fixtures__/MyComponent.astro:5\nsrc/extractor/__fixtures__/MyComponent.astro:10"
         },
-        "msgstr": [
-          "こんにちは"
-        ]
+        "msgstr": ["こんにちは"]
       },
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry.": {
         "msgid": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
@@ -25,9 +23,7 @@
         "comments": {
           "translator": "src/extractor/__fixtures__/MyComponent.astro:14"
         },
-        "msgstr": [
-          "より良い \"i18n\" ライブラリのために頑張ってます。"
-        ]
+        "msgstr": ["より良い \"i18n\" ライブラリのために頑張ってます。"]
       }
     }
   }
