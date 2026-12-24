@@ -1,4 +1,4 @@
 #!/usr/bin/env node
 
-import 'source-map-support'
-import '../dist/cli.js'
+process.setSourceMapsEnabled(true)
+await import('../dist/cli.js')

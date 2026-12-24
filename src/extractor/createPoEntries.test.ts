@@ -1,14 +1,14 @@
-import test from 'ava'
-import { readFile } from 'fs/promises'
+import { test } from 'vitest'
+import { readFile } from 'node:fs/promises'
 
 import { createPoEntries } from './createPoEntries.js'
 
 const FIXTURE = 'src/extractor/__fixtures__/MyComponent.po'
 
-test('new file', async (t) => {
+test('new file', async ({ expect }) => {
   const input = await readFile(FIXTURE, 'utf8')
   const res = createPoEntries(input)
-  t.deepEqual(res, [
+  expect(res).toEqual([
     {
       comments: [],
       msgid: 'Hello World',
@@ -27,5 +27,4 @@ test('new file', async (t) => {
       msgstr: 'より良い \\"i18n\\" ライブラリのために頑張ってます。',
     },
   ])
-  t.log(JSON.stringify(res, null, 2))
 })

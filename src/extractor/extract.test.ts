@@ -1,11 +1,11 @@
-import test from 'ava'
-import { readFile } from 'fs/promises'
+import { test } from 'vitest'
+import { readFile } from 'node:fs/promises'
 
 import { extract } from './extract.js'
 
 const FIXTURE = 'src/extractor/__fixtures__/MyComponent.astro'
 
-test('adding file', async (t) => {
+test('adding file', async ({ expect }) => {
   const input = await readFile(FIXTURE, 'utf8')
   const existing = [
     {
@@ -17,7 +17,7 @@ test('adding file', async (t) => {
     },
   ]
   const res = await extract(FIXTURE, input, existing)
-  t.deepEqual(res, [
+  expect(res).toEqual([
     {
       comments: [
         '#: src/extractor/__fixtures__/MyComponent.astro:7',
@@ -63,5 +63,4 @@ test('adding file', async (t) => {
       msgstr: '',
     },
   ])
-  t.log(JSON.stringify(res, null, 2))
 })

@@ -1,0 +1,2 @@
+# Wait a week before installing newly published versions (supply-chain hardening)
+minimumReleaseAge: 10080

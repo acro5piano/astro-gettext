@@ -1,7 +1,17 @@
-import parser from 'gettext-parser'
+import { po } from 'gettext-parser'
+
+/**
+ * Translations compiled by `astro-gettext po2json`.
+ * Only the fields used at runtime are required.
+ */
+export type Translations = {
+  translations: {
+    [msgctxt: string]: { [msgid: string]: { msgstr: string[] } }
+  }
+}
 
 export class Trans<T extends string> {
-  locales: { [key in T]?: parser.GetTextTranslations }
+  locales: { [key in T]?: Translations }
   poCache: { [key in T]?: string }
 
   constructor() {
@@ -14,22 +24,26 @@ export class Trans<T extends string> {
       return
     }
     this.poCache[locale] = poContent
-    this.locales[locale] = parser.po.parse(poContent)
+    this.locales[locale] = po.parse(poContent)
   }
 
-  addLocale(locale: T, po: parser.GetTextTranslations) {
-    this.locales[locale] = po
+  addLocale(locale: T, translations: Translations) {
+    this.locales[locale] = translations
   }
 
   get(locale: T) {
-    const t = (...text: any) => {
-      const l = this.locales[locale]?.['translations']['']
+    const t = (
+      strings: TemplateStringsArray,
+      ..._values: unknown[]
+    ): string => {
+      const l = this.locales[locale]?.translations['']
       if (!l) {
         console.warn(
           `Missing locale: ${locale}. Did you forget to call "addLocale" method?`,
         )
       }
-      return l?.[text]?.['msgstr']?.[0] || text[0][0] // fallback to the primary text
+      const msgid = strings[0] ?? ''
+      return l?.[msgid]?.msgstr[0] || msgid // fallback to the primary text
     }
     return t
   }

@@ -1,18 +1,22 @@
-import { globby } from 'globby'
-import { readFile, writeFile } from 'fs/promises'
+import { glob, readFile, writeFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import { program } from '@commander-js/extra-typings'
-import parser from 'gettext-parser'
+import { po } from 'gettext-parser'
 
 import { extract } from './extractor/extract.js'
 import { renderPo } from './extractor/renderPo.js'
 import { createPoEntries } from './extractor/createPoEntries.js'
-import { PoEntry } from './extractor/PoEntry.js'
+import type { PoEntry } from './extractor/PoEntry.js'
 import { keys } from './utils/keys.js'
+
+const { version } = createRequire(import.meta.url)('../package.json') as {
+  version: string
+}
 
 program
   .name('astro-gettext')
   .description('Simple gettext-style i18n solution for Astro')
-  .version('0.0.1')
+  .version(version)
 
 program
   .command('extract')
@@ -28,11 +32,15 @@ program
       () => '',
     )
     let entries: PoEntry[] = createPoEntries(exisingPoFileContent)
-    for (const filePath of await globby(options.pattern)) {
+    const filePaths: string[] = []
+    for await (const filePath of glob(options.pattern)) {
+      filePaths.push(filePath)
+    }
+    for (const filePath of filePaths.sort()) {
       const astroFile = await readFile(filePath, 'utf8')
       entries = await extract(filePath, astroFile, entries)
     }
-    writeFile(options.po, renderPo(entries), 'utf8')
+    await writeFile(options.po, renderPo(entries), 'utf8')
   })
 
 program
@@ -44,7 +52,7 @@ program
   .action(async (options) => {
     const poContent = await readFile(options.po, 'utf8')
     const indent = options.pretty ? 2 : 0
-    const parsedPo = parser.po.parse(poContent)
+    const parsedPo = po.parse(poContent)
     const defaultTrans = parsedPo.translations['']
     if (defaultTrans) {
       keys(defaultTrans).forEach((key) => {
@@ -52,7 +60,7 @@ program
       })
     }
     const generated = JSON.stringify(parsedPo, undefined, indent)
-    writeFile(options.output, generated, 'utf8')
+    await writeFile(options.output, generated, 'utf8')
   })
 
-program.parseAsync()
+await program.parseAsync()

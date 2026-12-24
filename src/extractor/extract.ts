@@ -1,8 +1,8 @@
 import { parse } from '@astrojs/compiler'
-import { Node } from '@astrojs/compiler/types'
-import { Visitor, is } from '@astrojs/compiler/utils'
+import type { Node } from '@astrojs/compiler/types'
+import { type Visitor, is } from '@astrojs/compiler/utils'
 
-import { escapeMsgId, PoEntry } from './PoEntry.js'
+import { escapeMsgId, type PoEntry } from './PoEntry.js'
 
 function walkRecursively(node: Node, callback: Visitor): void {
   callback(node)
