@@ -112,6 +112,14 @@ trans.addLocale('ja', ja) // <--- This
 
 Well Done! Then you will see your Astro app is translated, in a manner of gettext.
 
+## Programmatic extraction
+
+The main entry `astro-gettext` only contains the runtime (`Trans`), so your site doesn't bundle the Astro compiler. The extractor used by the CLI is available from a separate entry:
+
+```ts
+import { createPoEntries, extract, renderPo } from 'astro-gettext/extractor'
+```
+
 # Development
 
 ```sh

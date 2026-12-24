@@ -15,6 +15,10 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./extractor": {
+      "types": "./dist/extractor/index.d.ts",
+      "default": "./dist/extractor/index.js"
+    },
     "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts",
